@@ -1,0 +1,59 @@
+{% extends "base.html" %} {% block title %}Login - E-Waste Management{% endblock
+%} {% block extra_css %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/auth.css') }}"
+/>
+{% endblock %} {% block content %}
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1>Welcome Back!</h1>
+      <p>Login to manage your e-waste disposal</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('auth.login') }}" class="auth-form">
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          required
+          placeholder="Enter your email"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          required
+          placeholder="Enter your password"
+        />
+      </div>
+
+      <div class="form-check">
+        <input type="checkbox" id="remember" name="remember" value="true" />
+        <label for="remember">Remember me</label>
+      </div>
+
+      <button type="submit" class="btn-primary btn-full">Login</button>
+    </form>
+
+    <div class="auth-footer">
+      <p>
+        Don't have an account?
+        <a href="{{ url_for('auth.register') }}">Register here</a>
+      </p>
+      <p>
+        Admin? <a href="{{ url_for('admin.admin_login') }}">Login as Admin</a>
+      </p>
+      <a href="/" class="back-link">← Back to Home</a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

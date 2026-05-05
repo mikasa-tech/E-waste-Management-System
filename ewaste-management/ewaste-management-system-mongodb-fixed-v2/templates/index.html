@@ -1,0 +1,180 @@
+{% extends "base.html" %} {% block title %}Home - E-Waste Management System{%
+endblock %} {% block extra_css %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/home.css') }}"
+/>
+{% endblock %} {% block content %}
+<nav class="navbar">
+  <div class="container">
+    <div class="nav-brand">
+      <h2>🌱 E-Waste Management</h2>
+    </div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <a href="{{ url_for('auth.login') }}" class="btn-outline">Login</a>
+      <a href="{{ url_for('auth.register') }}" class="btn-primary">Register</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <h1>Dispose E-Waste Responsibly</h1>
+      <p class="hero-subtitle">
+        Join us in creating a cleaner, greener future by properly recycling your
+        electronic waste
+      </p>
+      <div class="hero-buttons">
+        <a href="{{ url_for('auth.register') }}" class="btn-primary btn-large"
+          >Get Started</a
+        >
+        <a href="#about" class="btn-outline btn-large">Learn More</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="image-placeholder">
+        <span style="font-size: 120px">♻️</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="about-section">
+  <div class="container">
+    <h2 class="section-title">Why E-Waste Management Matters</h2>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="icon">🌍</div>
+        <h3>Environmental Protection</h3>
+        <p>Prevent toxic materials from contaminating soil and water sources</p>
+      </div>
+      <div class="info-card">
+        <div class="icon">♻️</div>
+        <h3>Resource Recovery</h3>
+        <p>
+          Recover valuable materials like gold, silver, and copper from old
+          electronics
+        </p>
+      </div>
+      <div class="info-card">
+        <div class="icon">🏥</div>
+        <h3>Health Safety</h3>
+        <p>
+          Protect communities from harmful chemicals found in electronic waste
+        </p>
+      </div>
+      <div class="info-card">
+        <div class="icon">📱</div>
+        <h3>Sustainable Future</h3>
+        <p>
+          Contribute to a circular economy by recycling electronics responsibly
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="services-section">
+  <div class="container">
+    <h2 class="section-title">Our Services</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>🔍 Find Collection Centers</h3>
+        <p>Easily locate authorized e-waste collection centers in your city</p>
+      </div>
+      <div class="service-card">
+        <h3>📅 Schedule Pickup</h3>
+        <p>Book convenient pickup times for your electronic waste</p>
+      </div>
+      <div class="service-card">
+        <h3>📊 Track Your Impact</h3>
+        <p>Monitor your contribution to environmental sustainability</p>
+      </div>
+      <div class="service-card">
+        <h3>✅ Verified Centers</h3>
+        <p>All collection centers are authorized and certified</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What We Accept Section -->
+<section class="accept-section">
+  <div class="container">
+    <h2 class="section-title">What E-Waste We Accept</h2>
+    <div class="accept-grid">
+      <div class="accept-item">
+        <span class="accept-icon">💻</span>
+        <p>Computers & Laptops</p>
+      </div>
+      <div class="accept-item">
+        <span class="accept-icon">📱</span>
+        <p>Mobile Phones</p>
+      </div>
+      <div class="accept-item">
+        <span class="accept-icon">🖨️</span>
+        <p>Printers & Scanners</p>
+      </div>
+      <div class="accept-item">
+        <span class="accept-icon">📺</span>
+        <p>TVs & Monitors</p>
+      </div>
+      <div class="accept-item">
+        <span class="accept-icon">🔌</span>
+        <p>Cables & Chargers</p>
+      </div>
+      <div class="accept-item">
+        <span class="accept-icon">⚡</span>
+        <p>Batteries</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Ready to Make a Difference?</h2>
+    <p>Register now and start disposing your e-waste responsibly</p>
+    <a href="{{ url_for('auth.register') }}" class="btn-primary btn-large"
+      >Register Now</a
+    >
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <h2 class="section-title">Contact Us</h2>
+    <div class="contact-info">
+      <div class="contact-item">
+        <h3>📧 Email</h3>
+        <p>info@ewaste-management.com</p>
+      </div>
+      <div class="contact-item">
+        <h3>📞 Phone</h3>
+        <p>+91 9876543210</p>
+      </div>
+      <div class="contact-item">
+        <h3>🏢 Address</h3>
+        <p>123 Green Street, Eco City, India</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <p>&copy; 2024 E-Waste Management System. All rights reserved.</p>
+    <p>Making the world cleaner, one device at a time ♻️</p>
+  </div>
+</footer>
+{% endblock %}

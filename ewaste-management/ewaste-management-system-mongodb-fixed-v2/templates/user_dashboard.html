@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - E-Waste Management{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>🌱 E-Waste</h2>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="{{ url_for('user.dashboard') }}" class="nav-item active">
+        <span>📊</span> Dashboard
+      </a>
+      <a href="{{ url_for('user.booking') }}" class="nav-item">
+        <span>📅</span> New Booking
+      </a>
+      <a href="{{ url_for('user.my_bookings') }}" class="nav-item">
+        <span>📋</span> My Bookings
+      </a>
+      <a href="{{ url_for('auth.logout') }}" class="nav-item logout">
+        <span>🚪</span> Logout
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <header class="dashboard-header">
+      <h1>Welcome, {{ current_user.name if current_user else 'User' }}!</h1>
+      <p>Manage your e-waste disposal activities</p>
+    </header>
+
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📦</div>
+        <div class="stat-info">
+          <h3>{{ total_bookings }}</h3>
+          <p>Total Bookings</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⏳</div>
+        <div class="stat-info">
+          <h3>{{ pending_bookings }}</h3>
+          <p>Pending</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-info">
+          <h3>{{ completed_bookings }}</h3>
+          <p>Completed</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">♻️</div>
+        <div class="stat-info">
+          <h3>{{ total_bookings }}</h3>
+          <p>Total Impact</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Bookings -->
+    <div class="content-section">
+      <h2>Recent Bookings</h2>
+      {% if recent_bookings %}
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Location</th>
+              <th>Waste Type</th>
+              <th>Pickup Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for booking in recent_bookings %}
+            <tr>
+              <td>#{{ booking.id[:8] if booking.id else 'N/A' }}</td>
+              <td>{{ booking.location_name if booking.location_name else 'N/A' }}</td>
+              <td>{{ booking.waste_type }}</td>
+              <td>{{ booking.preferred_date }}</td>
+              <td>
+                <span class="status-badge status-{{ booking.status }}">{{ booking.status }}</span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <p>No bookings yet. Start by creating your first booking!</p>
+        <a href="{{ url_for('user.booking') }}" class="btn-primary">Create Booking</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

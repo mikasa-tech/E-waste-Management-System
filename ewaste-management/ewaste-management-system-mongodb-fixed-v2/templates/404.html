@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}404 - Page Not Found{% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 100px 20px; font-family: Arial, sans-serif;">
+    <h1 style="font-size: 120px; margin: 0; color: #2ecc71;">404</h1>
+    <h2 style="margin: 20px 0; color: #34495e;">Page Not Found</h2>
+    <p style="color: #7f8c8d; margin-bottom: 30px;">
+        The page you're looking for doesn't exist or has been moved.
+    </p>
+    <a href="{{ url_for('index') }}" style="
+        display: inline-block;
+        padding: 12px 30px;
+        background: #2ecc71;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+    ">Go to Homepage</a>
+</div>
+{% endblock %}

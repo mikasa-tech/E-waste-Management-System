@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+{% block title %}New Booking - E-Waste Management{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>🌱 E-Waste</h2>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="{{ url_for('user.dashboard') }}" class="nav-item">
+        <span>📊</span> Dashboard
+      </a>
+      <a href="{{ url_for('user.booking') }}" class="nav-item active">
+        <span>📅</span> New Booking
+      </a>
+      <a href="{{ url_for('user.my_bookings') }}" class="nav-item">
+        <span>📋</span> My Bookings
+      </a>
+      <a href="{{ url_for('auth.logout') }}" class="nav-item logout">
+        <span>🚪</span> Logout
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <header class="dashboard-header">
+      <h1>Book E-Waste Collection</h1>
+      <p>Schedule a pickup for your electronic waste</p>
+    </header>
+
+    <div class="content-section">
+      <form method="POST" action="{{ url_for('user.booking') }}" class="booking-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="city">Select City *</label>
+            <select id="city" name="city" required onchange="loadLocations()">
+              <option value="">Choose a city</option>
+              {% for city in cities %}
+              <option value="{{ city }}">{{ city }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="location_id">Collection Center *</label>
+            <select id="location_id" name="location_id" required disabled>
+              <option value="">First select a city</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="waste_type">Type of E-Waste *</label>
+          <select id="waste_type" name="waste_type" required>
+            <option value="">Select waste type</option>
+            <option value="Computers & Laptops">Computers & Laptops</option>
+            <option value="Mobile Phones & Tablets">Mobile Phones & Tablets</option>
+            <option value="TVs & Monitors">TVs & Monitors</option>
+            <option value="Printers & Scanners">Printers & Scanners</option>
+            <option value="Kitchen Appliances">Kitchen Appliances</option>
+            <option value="Cables & Chargers">Cables & Chargers</option>
+            <option value="Batteries">Batteries</option>
+            <option value="Other Electronics">Other Electronics</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="waste_description">Description</label>
+          <textarea id="waste_description" name="waste_description" rows="3" placeholder="Describe the items (e.g., Old laptop, broken phone, etc.)"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="quantity_estimate">Quantity Estimate</label>
+            <select id="quantity_estimate" name="quantity_estimate">
+              <option value="1-2 items">1-2 items</option>
+              <option value="3-5 items">3-5 items</option>
+              <option value="6-10 items">6-10 items</option>
+              <option value="More than 10 items">More than 10 items</option>
+              <option value="Small bag">Small bag</option>
+              <option value="Large bag">Large bag</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="contact_number">Contact Number *</label>
+            <input type="tel" id="contact_number" name="contact_number" value="{{ current_user.phone if current_user else '' }}" required maxlength="10" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="pickup_address">Pickup Address *</label>
+          <textarea id="pickup_address" name="pickup_address" rows="3" required placeholder="Enter complete pickup address with landmark"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="preferred_date">Preferred Date *</label>
+            <input type="date" id="preferred_date" name="preferred_date" required />
+          </div>
+
+          <div class="form-group">
+            <label for="preferred_time">Preferred Time *</label>
+            <select id="preferred_time" name="preferred_time" required>
+              <option value="">Select time slot</option>
+              <option value="9:00 AM - 12:00 PM">9:00 AM - 12:00 PM</option>
+              <option value="12:00 PM - 3:00 PM">12:00 PM - 3:00 PM</option>
+              <option value="3:00 PM - 6:00 PM">3:00 PM - 6:00 PM</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="special_instructions">Special Instructions</label>
+          <textarea id="special_instructions" name="special_instructions" rows="2" placeholder="Any special requirements or instructions for pickup"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Book Collection</button>
+          <a href="{{ url_for('user.dashboard') }}" class="btn-outline">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/booking.js') }}"></script>
+<script>
+  // Set minimum date to today
+  document.getElementById("preferred_date").min = new Date().toISOString().split("T")[0];
+
+  function loadLocations() {
+    const city = document.getElementById("city").value;
+    const locationSelect = document.getElementById("location_id");
+
+    if (!city) {
+      locationSelect.innerHTML = '<option value="">First select a city</option>';
+      locationSelect.disabled = true;
+      return;
+    }
+
+    locationSelect.disabled = true;
+    locationSelect.innerHTML = '<option value="">Loading...</option>';
+
+    fetch(`/user/get-locations/${city}`)
+      .then((response) => response.json())
+      .then((data) => {
+        locationSelect.innerHTML = '<option value="">Select a collection center</option>';
+        data.forEach((location) => {
+          const option = document.createElement("option");
+          option.value = location.id;
+          option.textContent = `${location.name} - ${location.address}`;
+          locationSelect.appendChild(option);
+        });
+        locationSelect.disabled = false;
+      })
+      .catch((error) => {
+        console.error("Error:", error);
+        locationSelect.innerHTML = '<option value="">Error loading locations</option>';
+      });
+  }
+</script>
+{% endblock %}

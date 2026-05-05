@@ -1,0 +1,125 @@
+{% extends "base.html" %} {% block title %}Verify Email - E-Waste Management{%
+endblock %} {% block extra_css %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/auth.css') }}"
+/>
+{% endblock %} {% block content %}
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1>Verify Your Email</h1>
+      <p>We've sent a 6-digit OTP to <strong>{{ email }}</strong></p>
+    </div>
+
+    <form
+      method="POST"
+      action="{{ url_for('auth.verify_otp') }}"
+      class="auth-form"
+    >
+      <div class="form-group">
+        <label for="otp">Enter OTP</label>
+        <input
+          type="text"
+          id="otp"
+          name="otp"
+          required
+          placeholder="Enter 6-digit OTP"
+          maxlength="6"
+          pattern="\d{6}"
+          class="otp-input"
+        />
+        <small>OTP is valid for 10 minutes</small>
+      </div>
+
+      <button type="submit" class="btn-primary btn-full">Verify Email</button>
+    </form>
+
+    <div class="auth-footer">
+      <p>
+        Didn't receive the OTP?
+        <button onclick="resendOTP()" class="link-button" id="resendBtn">
+          Resend OTP
+        </button>
+      </p>
+      <span
+        id="countdown"
+        style="display: none; color: #666; font-size: 14px"
+      ></span>
+      <a href="{{ url_for('auth.register') }}" class="back-link"
+        >← Back to Register</a
+      >
+    </div>
+  </div>
+</div>
+
+{% endblock %} {% block extra_js %}
+<script>
+  let canResend = true;
+  let countdownTimer;
+
+  function resendOTP() {
+    if (!canResend) return;
+
+    const btn = document.getElementById("resendBtn");
+    btn.disabled = true;
+    canResend = false;
+
+    fetch('{{ url_for("auth.resend_otp") }}', {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.success) {
+          alert("OTP sent successfully! Please check your email.");
+          startCountdown(60);
+        } else {
+          alert("Failed to send OTP: " + data.message);
+          btn.disabled = false;
+          canResend = true;
+        }
+      })
+      .catch((error) => {
+        alert("Error: " + error);
+        btn.disabled = false;
+        canResend = true;
+      });
+  }
+
+  function startCountdown(seconds) {
+    const countdownEl = document.getElementById("countdown");
+    const btn = document.getElementById("resendBtn");
+    let timeLeft = seconds;
+
+    countdownEl.style.display = "block";
+    btn.style.display = "none";
+
+    countdownTimer = setInterval(() => {
+      timeLeft--;
+      countdownEl.textContent = `Resend available in ${timeLeft}s`;
+
+      if (timeLeft <= 0) {
+        clearInterval(countdownTimer);
+        countdownEl.style.display = "none";
+        btn.style.display = "inline";
+        btn.disabled = false;
+        canResend = true;
+      }
+    }, 1000);
+  }
+
+  // Auto-focus OTP input
+  document.getElementById("otp").focus();
+
+  // Auto-submit when 6 digits entered (optional)
+  document.getElementById("otp").addEventListener("input", function (e) {
+    if (this.value.length === 6) {
+      // Optional: auto-submit
+      // this.form.submit();
+    }
+  });
+</script>
+{% endblock %}

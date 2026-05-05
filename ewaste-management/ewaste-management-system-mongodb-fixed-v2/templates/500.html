@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}500 - Server Error{% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 100px 20px; font-family: Arial, sans-serif;">
+    <h1 style="font-size: 120px; margin: 0; color: #e74c3c;">500</h1>
+    <h2 style="margin: 20px 0; color: #34495e;">Internal Server Error</h2>
+    <p style="color: #7f8c8d; margin-bottom: 30px;">
+        Oops! Something went wrong on our end. We're working to fix it.
+    </p>
+    <a href="{{ url_for('index') }}" style="
+        display: inline-block;
+        padding: 12px 30px;
+        background: #e74c3c;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+    ">Go to Homepage</a>
+</div>
+{% endblock %}
